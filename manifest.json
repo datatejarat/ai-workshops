@@ -2,7 +2,7 @@
   "name": "کارگاه هوش مصنوعی",
   "short_name": "کارگاه AI",
   "description": "کارگاه تعاملی هوش مصنوعی برای کارشناسان بانک",
-  "start_url": "./join.html?session=G1-1405-05-05",
+  "start_url": "./join.html?session=G1-1405-09-15",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
