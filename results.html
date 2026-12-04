@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes">
-<title>نتایج زنده · G1-1405-05-05</title>
+<title>نتایج زنده · G1-1405-09-15</title>
 <script>
 (function(){try{var t=localStorage.getItem('ai_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
@@ -104,7 +104,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
       <div class="live-dot" id="liveDot">در حال دریافت</div>
       <div class="session-info">
         گروه اول · ۵ مرداد ۱۴۰۵<br>
-        <span style="font-family:monospace">G1-1405-05-05</span>
+        <span style="font-family:monospace">G1-1405-09-15</span>
       </div>
     </div>
     <div id="errBox"></div>
@@ -141,7 +141,7 @@ requestWakeLock();
 /* ========== QR ========== */
 (function(){
   var joinUrl = new URL('join.html', location.href);
-  joinUrl.searchParams.set('session', 'G1-1405-05-05');
+  joinUrl.searchParams.set('session', 'G1-1405-09-15');
   document.getElementById('qrUrl').textContent = joinUrl.toString();
   var qrUrlStr = 'https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=' + encodeURIComponent(joinUrl.toString()) + '&bgcolor=FFFFFF&color=0B1324&margin=1';
   var img = document.getElementById('qrImg');
