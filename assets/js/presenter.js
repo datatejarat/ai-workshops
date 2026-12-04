@@ -118,21 +118,7 @@ async function init() {
 
     window.renderLB(document.getElementById('lbBreak'));
     window.renderLB(document.getElementById('lbFinal'));
-
-    document.addEventListener('click', async (e) => {
-      const opt = e.target.closest('.opt');
-      if (!opt) return;
-      const widget = opt.closest('.widget[data-widget]');
-      if (!widget) return;
-      const widgetId = widget.dataset.widget;
-      const value = opt.dataset.key;
-      if (!value) return;
-      let points = 5, isCorrect = null;
-      if (opt.dataset.correct === 'true') { points = 20; isCorrect = true; }
-      else if (opt.dataset.correct === 'false') { points = 3; isCorrect = false; }
-      try { await SB.submitVote({ widgetId, voteValue: value, isCorrect, points }); } catch(err) {}
-    }, true);
-
+    
     if (typeof window.updateActive === 'function') {
       const origUpdateActive = window.updateActive;
       window.updateActive = function(idx) {
@@ -141,8 +127,11 @@ async function init() {
         if (sec) SB.updatePresenterState({ current_section: sec.id }).catch(()=>{});
       };
     }
-    const activeSec = document.querySelectorAll('.sec')[0];
-    if (activeSec) SB.updatePresenterState({ current_section: activeSec.id }).catch(()=>{});
+    const savedSection = (function(){
+      try { return localStorage.getItem('ai_' + SB.SESSION_CODE + '_activeSection') || 'cover'; }
+      catch(e){ return 'cover'; }
+    })();
+    SB.updatePresenterState({ current_section: savedSection }).catch(()=>{});
 
     /* Live count + join notifications */
     SB.subscribeToParticipants(async (payload) => {
