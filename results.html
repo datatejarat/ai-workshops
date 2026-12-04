@@ -9,6 +9,7 @@
 (function(){try{var t=localStorage.getItem('ai_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js"></script>
 <style>
 :root[data-theme="dark"]{--bg:#080c17;--sur:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--txt:#f1f5f9;--txt2:#c9d4e2;--mut:#8b96a8;--amber:#fbbf24;--orange:#f97316;--mint:#34d399;--rose:#fb7185;--amber-soft:rgba(251,191,36,.14)}
 :root[data-theme="light"]{--bg:#fdfcfa;--sur:rgba(15,23,42,.04);--line:rgba(15,23,42,.12);--txt:#0f172a;--txt2:#1e293b;--mut:#64748b;--amber:#b45309;--orange:#c2410c;--mint:#059669;--rose:#e11d48;--amber-soft:rgba(180,83,9,.12)}
@@ -103,7 +104,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     <div class="main-head">
       <div class="live-dot" id="liveDot">در حال دریافت</div>
       <div class="session-info">
-        گروه اول · ۵ مرداد ۱۴۰۵<br>
+        گروه اول · ۱۵ آذر ۱۴۰۵<br>
         <span style="font-family:monospace">G1-1405-09-15</span>
       </div>
     </div>
@@ -138,13 +139,31 @@ document.addEventListener('visibilitychange', function(){
 });
 requestWakeLock();
 
-/* ========== QR ========== */
+/* ==/* ========== QR ========== */
 (function(){
   var joinUrl = new URL('join.html', location.href);
   joinUrl.searchParams.set('session', 'G1-1405-09-15');
   document.getElementById('qrUrl').textContent = joinUrl.toString();
-  var qrUrlStr = 'https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=' + encodeURIComponent(joinUrl.toString()) + '&bgcolor=FFFFFF&color=0B1324&margin=1';
+
   var img = document.getElementById('qrImg');
+
+  function setFallback(){
+    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=' +
+      encodeURIComponent(joinUrl.toString()) + '&bgcolor=FFFFFF&color=0B1324&margin=1';
+  }
+
+  if (window.QRCode && window.QRCode.toDataURL) {
+    window.QRCode.toDataURL(joinUrl.toString(), {
+      width: 512, margin: 1,
+      color: { dark: '#0B1324', light: '#FFFFFF' },
+      errorCorrectionLevel: 'M'
+    }).then(function(url){ img.src = url; }).catch(function(e){
+      console.warn('QR local failed', e); setFallback();
+    });
+  } else {
+    setFallback();
+  }
+
   img.onerror = function(){
     img.style.display = 'none';
     var box = document.getElementById('qrUrl');
@@ -154,7 +173,6 @@ requestWakeLock();
     box.style.padding = '12px';
     box.textContent = 'QR بارگذاری نشد — این آدرس را در مرورگر باز کنید: ' + joinUrl.toString();
   };
-  img.src = qrUrlStr;
 })();
 
 /* ========== Connection banner ========== */
