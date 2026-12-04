@@ -3,7 +3,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 export const SUPABASE_URL = 'https://aqmcervucsyyqlbifmqh.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_TMwkKkKQ5MwhuqVZSKgFcg_2YfGk-Pk';
-export const SESSION_CODE = 'G1-1405-05-05';
+export const SESSION_CODE = 'G1-1405-09-15';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: false }
