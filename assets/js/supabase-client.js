@@ -132,8 +132,10 @@ export async function getPresenterState() {
 export async function updatePresenterState(patch) {
   const { data, error } = await supabase
     .from('presenter_state')
-    .update({ ...patch, updated_at: new Date().toISOString() })
-    .eq('session_code', SESSION_CODE).select().maybeSingle();
+    .upsert(
+      { session_code: SESSION_CODE, ...patch, updated_at: new Date().toISOString() },
+      { onConflict: 'session_code' }
+    ).select().maybeSingle();
   if (error) throw error;
   return data;
 }
