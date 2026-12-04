@@ -507,7 +507,7 @@ body.focus-mode .focus-timer{display:flex}
   <span class="station-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>ایستگاه تعاملی · کلمه‌ابری</span>
   <div class="sec-inner">
     <div class="widget" data-widget="wc1" data-type="wordcloud">
-      <div class="widget-head"><span class="widget-label">۱۵۰ پاسخ شبیه‌سازی‌شده</span><button class="widget-results" data-results="wc1">نمایش نتایج</button></div>
+      <div class="widget-head"><span class="widget-label" id="wc1Label">…</span><button class="widget-results" data-results="wc1">نمایش نتایج</button></div>
       <div class="widget-q">هوش مصنوعی در یک کلمه برای شما چیست؟</div>
       <div class="wordcloud" id="wc1Cloud"></div>
       <div class="muted" style="font-size:.78rem;text-align:center">شرکت‌کننده یک کلمه از گوشی می‌فرستد</div>
@@ -608,7 +608,7 @@ body.focus-mode .focus-timer{display:flex}
   <span class="station-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>ایستگاه تعاملی · کوییز</span>
   <div class="sec-inner">
     <div class="widget" data-widget="q1" data-type="quiz">
-      <div class="widget-head"><span class="widget-label">۴ جمله · ۱۵۰ پاسخ</span><button class="widget-results" data-results="q1">نمایش نتایج</button></div>
+      <div class="widget-head"><span class="widget-label" id="q1Label">…</span><button class="widget-results" data-results="q1">نمایش نتایج</button></div>
       <div class="widget-q">هر جمله را «واقعیت» یا «افسانه» علامت بزنید.</div>
       <div id="q1List"></div>
     </div>
@@ -756,7 +756,7 @@ body.focus-mode .focus-timer{display:flex}
     <h2 style="text-align:center">دقیقه استراحت</h2>
     <p class="muted" style="text-align:center">در این فرصت، جدول امتیازات زنده را ببینید.</p>
     <div class="widget" style="margin-top:1rem">
-      <div class="widget-head"><span class="widget-label">لیدربرد زنده · ۱۵۰ شرکت‌کننده</span></div>
+      <div class="widget-head"><span class="widget-label" id="brkLabel">…</span></div>
       <div class="lb" id="lbBreak"></div>
     </div>
   </div>
@@ -1019,7 +1019,7 @@ body.focus-mode .focus-timer{display:flex}
     <div class="eyebrow">۱۱:۵۸</div>
     <h2>لیدربرد نهایی · ۱۰ نفر برتر</h2>
     <div class="widget">
-      <div class="widget-head"><span class="widget-label">با نام مستعار · ۱۵۰ شرکت‌کننده</span></div>
+      <div class="widget-head"><span class="widget-label" id="lbFinalLabel">…</span></div>
       <div class="lb" id="lbFinal"></div>
     </div>
     <div class="callout cyan">بهترین مسیر، شروع کوچک و مسئولانه است: از کارهای ساده، کم‌ریسک و با داده‌های فرضی آغاز کنید.</div>
@@ -1589,7 +1589,7 @@ const overlayBody = document.getElementById('overlayBody');
 const overlayTitle = document.getElementById('overlayTitle');
 function buildResults(id){
   const w = WIDGETS[id];
-  let html = '<p class="muted" style="margin-bottom:1rem">نتایج شبیه‌سازی‌شده · ۱۵۰ پاسخ</p>';
+  let html = '<p class="muted" style="margin-bottom:1rem">مجموع پاسخ‌ها: ' + toFa(Object.values(w.counts||{}).reduce(function(a,b){return a+b;},0)) + '</p>';
   if(w.type === 'wordcloud'){
     html += '<div class="wordcloud">';
     const max = Math.max.apply(null, w.words.map(function(x){return x.c;}));
