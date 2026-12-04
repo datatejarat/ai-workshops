@@ -409,6 +409,8 @@ function renderSingle(wid, meta, values){
       ab.onclick = async function(){
         ab.disabled = true;
         ab.textContent = '…';
+        var chosen = meta.options.find(function(o){ return o.k === selected; });
+        var pts = (chosen && chosen.correct === true) ? 20 : 5;
         try {
           await retryAsync(function(){ return rpcOrEdit(wid, [selected], 5); });
           await refreshScore();
@@ -611,6 +613,8 @@ function renderPrompt(wid, meta, values){
       ab.onclick = async function(){
         ab.disabled = true;
         ab.textContent = '…';
+        var chosenP = meta.prompts.find(function(p){ return p.tag === selected; });
+        var pts = (chosenP && chosenP.correct === true) ? 20 : 5;
         try {
           await retryAsync(function(){ return rpcOrEdit(wid, [selected], 5); });
           await refreshScore();
