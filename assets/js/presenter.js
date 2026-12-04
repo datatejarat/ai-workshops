@@ -48,6 +48,33 @@ async function updateLiveWordcloud() {
   } catch(e) {}
 }
 
+async function updateDynamicLabels() {
+  try {
+    // برچسب‌های لیدربرد: تعداد شرکت‌کننده‌ها
+    const pcount = await SB.getParticipantCount();
+    const brkEl = document.getElementById('brkLabel');
+    if (brkEl) brkEl.textContent = 'لیدربرد زنده · ' + toFa(pcount) + ' شرکت‌کننده';
+    const lbEl = document.getElementById('lbFinalLabel');
+    if (lbEl) lbEl.textContent = 'با نام مستعار · ' + toFa(pcount) + ' شرکت‌کننده';
+
+    // برچسب کلمه‌ابری: مجموع پاسخ‌های wc1
+    const wcEl = document.getElementById('wc1Label');
+    if (wcEl) {
+      const rows = await SB.getResults('wc1');
+      const total = rows.reduce((a, r) => a + Number(r.count), 0) || 0;
+      wcEl.textContent = toFa(total) + ' پاسخ ثبت‌شده';
+    }
+
+    // برچسب کوییز: مجموع پاسخ‌های q1
+    const q1El = document.getElementById('q1Label');
+    if (q1El) {
+      const rows = await SB.getResults('q1');
+      const total = rows.reduce((a, r) => a + Number(r.count), 0) || 0;
+      q1El.textContent = '۴ جمله · ' + toFa(total) + ' پاسخ';
+    }
+  } catch(e) {}
+}
+
 async function init() {
   try {
     const t0 = Date.now();
@@ -146,6 +173,9 @@ async function init() {
 
     setInterval(updateLiveWordcloud, 2000);
     updateLiveWordcloud();
+    
+    setInterval(updateDynamicLabels, 3000);
+    updateDynamicLabels();
 
     console.log('[SB] overrides applied');
   } catch(e) {
