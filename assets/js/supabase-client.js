@@ -222,6 +222,7 @@ export const WIDGET_META = {
 
 export function sectionToWidget(sectionId) {
   if (!sectionId) return null;
+  if (sectionId === 'summary') return 'cm1';
   if (sectionId.startsWith('station-')) return sectionId.slice(8);
   return null;
 }
