@@ -50,31 +50,55 @@ async function updateLiveWordcloud() {
 
 async function updateDynamicLabels() {
   try {
-    // برچسب‌های لیدربرد: تعداد شرکت‌کننده‌ها
+    // ۱. برچسب‌های لیدربرد (تعداد شرکت‌کننده)
     const pcount = await SB.getParticipantCount();
     const brkEl = document.getElementById('brkLabel');
     if (brkEl) brkEl.textContent = 'لیدربرد زنده · ' + toFa(pcount) + ' شرکت‌کننده';
     const lbEl = document.getElementById('lbFinalLabel');
     if (lbEl) lbEl.textContent = 'با نام مستعار · ' + toFa(pcount) + ' شرکت‌کننده';
 
-    // برچسب کلمه‌ابری: مجموع پاسخ‌های wc1
+    // ۲. یک RPC برای همهٔ ایستگاه‌ها
+    const { data: allRows, error } = await SB.supabase.rpc('get_all_results', {
+      p_session: SB.SESSION_CODE
+    });
+    if (error) throw error;
+
+    // ۳. جمع‌بندی: هر widget_id → مجموع پاسخ‌ها
+    const totals = {};
+    (allRows || []).forEach(function(r){
+      totals[r.widget_id] = (totals[r.widget_id] || 0) + Number(r.count);
+    });
+
+    // ۴. برچسب‌های اختصاصی wc1 و q1
     const wcEl = document.getElementById('wc1Label');
-    if (wcEl) {
-      const rows = await SB.getResults('wc1');
-      const total = rows.reduce((a, r) => a + Number(r.count), 0) || 0;
-      wcEl.textContent = toFa(total) + ' پاسخ ثبت‌شده';
-    }
+    if (wcEl) wcEl.textContent = toFa(totals.wc1 || 0) + ' پاسخ ثبت‌شده';
 
-    // برچسب کوییز: مجموع پاسخ‌های q1
     const q1El = document.getElementById('q1Label');
-    if (q1El) {
-      const rows = await SB.getResults('q1');
-      const total = rows.reduce((a, r) => a + Number(r.count), 0) || 0;
-      q1El.textContent = '۴ جمله · ' + toFa(total) + ' پاسخ';
-    }
-  } catch(e) {}
-}
+    if (q1El) q1El.textContent = '۴ جمله · ' + toFa(totals.q1 || 0) + ' پاسخ';
 
+    // ۵. بقیهٔ ایستگاه‌ها: متن + تعداد پاسخ
+    const widgetLabels = {
+      p1:  'داده یا الگوریتم',
+      p2:  'کاربردهای فعال',
+      p3:  'چه کاری را می‌سپارید',
+      bp1: 'بهترین Prompt',
+      sc1: 'خلاصه‌سازی بخشنامه ۱۰ صفحه‌ای',
+      sc2: 'تهیه صورت‌جلسه از یادداشت‌های پراکنده',
+      sc3: 'پاسخ پرتکرار به شعب',
+      sc4: 'دسته‌بندی ۲۰۰ شکایت ناشناس',
+      sc5: 'کنترل کسری مدارک تسهیلات',
+      p4:  'مسئولیت خطا',
+      cm1: 'تعهد یک‌کلیکی'
+    };
+    for (var wid in widgetLabels) {
+      var el = document.querySelector('[data-widget="' + wid + '"] .widget-label');
+      if (!el) continue;
+      el.textContent = widgetLabels[wid] + ' · ' + toFa(totals[wid] || 0) + ' پاسخ';
+    }
+  } catch(e) {
+    console.warn('updateDynamicLabels failed', e);
+  }
+}
 async function init() {
   try {
     const t0 = Date.now();
